@@ -63,4 +63,21 @@ export default async function decorate(block) {
   });
 
   block.prepend(tablist);
+
+  // Group flat h3 + p + p sequences into course-item wrappers inside each panel
+  block.querySelectorAll('.tabs-industry-panel > div').forEach((panelContent) => {
+    const items = [];
+    let current = null;
+    [...panelContent.children].forEach((child) => {
+      if (child.tagName === 'H3') {
+        current = document.createElement('div');
+        current.className = 'tabs-industry-item';
+        items.push(current);
+        current.append(child);
+      } else if (current) {
+        current.append(child);
+      }
+    });
+    panelContent.replaceChildren(...items);
+  });
 }
