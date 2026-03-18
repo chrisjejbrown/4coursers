@@ -1,8 +1,8 @@
 /*
  * Adobe Design System Theme
- * Extracted from adobe.com
+ * Inspired by adobe.com Spectrum design language
+ * Primary Red: #eb1000 (Adobe Red)
  * Font: Adobe Clean (falls back to Trebuchet MS)
- * Primary Blue: #3b63fb
  */
 
 /* fallback font for Adobe Clean */
@@ -13,18 +13,18 @@
 }
 
 body.adobe {
-  /* colors */
+  /* colors — Adobe's distinctive red palette */
   --background-color: #fff;
-  --light-color: #f8f8f8;
-  --dark-color: #2c2c2c;
+  --light-color: #f5f5f5;
+  --dark-color: #1b1b1b;
   --text-color: #2c2c2c;
-  --text-color-secondary: #747474;
-  --link-color: #3b63fb;
-  --link-hover-color: #2a4fd4;
-  --overlay-background-color: #eef1fa;
-  --border-color: #e8e8e8;
-  --accent-color: #3b63fb;
-  --accent-light: #eef1fa;
+  --text-color-secondary: #6e6e6e;
+  --link-color: #eb1000;
+  --link-hover-color: #c50e00;
+  --overlay-background-color: #f5f5f5;
+  --border-color: #d3d3d3;
+  --accent-color: #eb1000;
+  --accent-light: #fff0ee;
 
   /* fonts — Adobe Clean with Trebuchet MS fallback */
   --body-font-family: "Adobe Clean", adobe-clean, adobe-clean-fallback, "Trebuchet MS", sans-serif;
@@ -36,49 +36,51 @@ body.adobe {
   --body-font-size-xs: 12px;
 
   /* heading sizes — mobile */
-  --heading-font-size-xxl: 36px;
-  --heading-font-size-xl: 28px;
-  --heading-font-size-l: 22px;
+  --heading-font-size-xxl: 40px;
+  --heading-font-size-xl: 32px;
+  --heading-font-size-l: 24px;
   --heading-font-size-m: 20px;
   --heading-font-size-s: 18px;
   --heading-font-size-xs: 16px;
 
-  /* letter spacing — Adobe uses normal */
+  /* letter spacing */
   --heading-letter-spacing: normal;
 
-  /* nav height — Adobe's nav is 64px */
+  /* nav height */
   --nav-height: 64px;
 
-  /* buttons — Adobe uses rounded pill buttons */
-  --button-border-radius: 16px;
-  --button-padding: 5px 14px;
-  --button-padding-large: 10px 24px;
+  /* buttons — Adobe Spectrum rounded */
+  --button-border-radius: 20px;
+  --button-padding: 7px 20px;
+  --button-padding-large: 11px 28px;
   --button-font-weight: 700;
   --button-letter-spacing: normal;
 
-  /* shadows — Adobe uses subtler shadows */
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 4%);
-  --shadow-md: 0 3px 12px rgb(0 0 0 / 8%);
+  /* shadows */
+  --shadow-sm: 0 1px 4px rgb(0 0 0 / 8%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 12%);
 
-  /* layout — Adobe uses 1200px max-width */
+  /* layout */
   --content-max-width: 1200px;
 
-  /* focus — matches Adobe's blue */
+  /* focus */
   --focus-outline: 2px solid var(--link-color);
 }
 
 @media (width >= 900px) {
   body.adobe {
-    --heading-font-size-xxl: 44px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
+    --heading-font-size-xxl: 52px;
+    --heading-font-size-xl: 40px;
+    --heading-font-size-l: 32px;
     --heading-font-size-m: 24px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 18px;
   }
 }
 
-/* Adobe heading weight is bolder than Coursera */
+/* ======================================
+   TYPOGRAPHY — Bolder, larger headings
+   ====================================== */
 body.adobe h1,
 body.adobe h2,
 body.adobe h3,
@@ -86,14 +88,18 @@ body.adobe h4,
 body.adobe h5,
 body.adobe h6 {
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
-/* Adobe uses 2px solid borders on primary buttons */
+/* ======================================
+   BUTTONS — Adobe Spectrum CTA style
+   ====================================== */
 body.adobe a.button:any-link,
 body.adobe button {
-  border: 2px solid var(--link-color);
+  border: 2px solid var(--accent-color);
   border-radius: var(--button-border-radius);
+  background-color: var(--accent-color);
+  color: #fff;
   font-weight: 700;
   font-size: 15px;
   line-height: 1.4;
@@ -101,25 +107,28 @@ body.adobe button {
 
 body.adobe a.button:hover,
 body.adobe a.button:focus {
-  background-color: var(--link-hover-color);
-  border-color: var(--link-hover-color);
+  background-color: #c50e00;
+  border-color: #c50e00;
+  color: #fff;
 }
 
-/* Adobe secondary buttons — outlined */
+/* secondary buttons — outlined red */
 body.adobe a.button.secondary,
 body.adobe button.secondary {
   background-color: transparent;
-  border: 2px solid var(--text-color);
-  color: var(--text-color);
+  border: 2px solid var(--link-color);
+  color: var(--link-color);
 }
 
 body.adobe a.button.secondary:hover,
 body.adobe button.secondary:hover {
-  background-color: var(--text-color);
-  color: var(--background-color);
+  background-color: var(--link-color);
+  color: #fff;
 }
 
-/* Adobe links are a distinct blue, no underline by default */
+/* ======================================
+   LINKS
+   ====================================== */
 body.adobe a:any-link {
   color: var(--link-color);
   text-decoration: none;
@@ -129,7 +138,204 @@ body.adobe a:hover {
   text-decoration: underline;
 }
 
-/* Section variants — Adobe uses #f8f8f8 for light sections */
+/* ======================================
+   HEADER — Dark Adobe nav bar
+   ====================================== */
+body.adobe header .nav-wrapper {
+  background-color: #1b1b1b;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+body.adobe header nav {
+  color: #fff;
+}
+
+body.adobe header nav a:any-link {
+  color: #fff;
+}
+
+body.adobe header .nav-brand {
+  color: #fff;
+}
+
+body.adobe header nav .nav-hamburger button {
+  background-color: transparent;
+  color: #fff;
+}
+
+body.adobe header nav .nav-tools a.button:any-link {
+  border-color: #fff;
+  background-color: transparent;
+  color: #fff;
+  font-size: var(--body-font-size-s);
+}
+
+body.adobe header nav .nav-tools a.button:hover {
+  background-color: #fff;
+  color: #1b1b1b;
+}
+
+body.adobe header nav .nav-tools strong a.button:any-link {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #fff;
+}
+
+body.adobe header nav .nav-tools strong a.button:hover {
+  background-color: #c50e00;
+  border-color: #c50e00;
+}
+
+/* ======================================
+   HERO DISCOVERY — Adobe gradient
+   ====================================== */
+body.adobe .hero-discovery-container .hero-discovery-wrapper {
+  background-color: var(--accent-color);
+}
+
+body.adobe .hero-discovery {
+  background: linear-gradient(135deg, #b30c00 0%, #eb1000 50%, #b30c00 100%);
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe .hero-discovery a.button:any-link {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe .hero-discovery a.button:hover {
+  background-color: #c50e00;
+  border-color: #c50e00;
+  color: #fff;
+}
+
+/* ======================================
+   HERO PROMO — Adobe red accent
+   ====================================== */
+body.adobe .hero-promo {
+  background-color: #2d004a;
+  border-radius: 16px;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe .hero-promo a.button:any-link {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe .hero-promo a.button:hover {
+  background-color: #c50e00;
+  border-color: #c50e00;
+  color: #fff;
+}
+
+/* ======================================
+   CARDS COURSE — Adobe card style
+   ====================================== */
+body.adobe .cards-course > ul > li {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+body.adobe .cards-course > ul > li:hover {
+  box-shadow: 0 6px 24px rgb(0 0 0 / 15%);
+  transform: translateY(-2px);
+}
+
+body.adobe .cards-course .cards-course-card-body h3 {
+  font-weight: 700;
+}
+
+body.adobe .cards-course .cards-course-card-body h3 a:any-link {
+  color: var(--text-color);
+}
+
+body.adobe .cards-course .cards-course-card-body h3 a:hover {
+  color: var(--accent-color);
+}
+
+/* ======================================
+   CARDS EXPLORE — Adobe explore cards
+   ====================================== */
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe .cards-explore > ul > li {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+  background-color: var(--light-color);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+body.adobe .cards-explore > ul > li:hover {
+  box-shadow: 0 6px 24px rgb(0 0 0 / 15%);
+  transform: translateY(-2px);
+}
+
+body.adobe .cards-explore .cards-explore-card-body h3 {
+  font-weight: 700;
+}
+
+body.adobe .cards-explore .cards-explore-card-body a.button:any-link {
+  color: var(--accent-color);
+  border: none;
+  background: none;
+  font-weight: 700;
+}
+
+body.adobe .cards-explore .cards-explore-card-body a.button:hover {
+  color: #c50e00;
+  background: none;
+}
+
+/* ======================================
+   TABS INDUSTRY — Adobe pill tabs
+   ====================================== */
+body.adobe .tabs-industry .tabs-industry-list button {
+  border-radius: 20px;
+  font-weight: 700;
+  border: 2px solid var(--border-color);
+  background-color: var(--background-color);
+}
+
+body.adobe .tabs-industry .tabs-industry-list button:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  background-color: var(--accent-light);
+}
+
+body.adobe .tabs-industry .tabs-industry-list button[aria-selected='true'] {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #fff;
+}
+
+body.adobe .tabs-industry .tabs-industry-item h3 a:hover {
+  color: var(--accent-color);
+}
+
+/* ======================================
+   COLUMNS FEATURES — Adobe styling
+   ====================================== */
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe .columns-features h3 {
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+body.adobe .columns-features p {
+  font-size: var(--body-font-size-m);
+}
+
+/* ======================================
+   SECTIONS — Adobe section backgrounds
+   ====================================== */
 body.adobe main .section.light,
 body.adobe main .section.highlight {
   background-color: var(--light-color);
@@ -139,48 +345,46 @@ body.adobe main .section.dark {
   background-color: var(--dark-color);
 }
 
-/* Adobe hero-discovery — deeper blue gradient */
-body.adobe .hero-discovery-wrapper .hero-discovery {
-  background: linear-gradient(135deg, #1a0a3e 0%, #3b63fb 100%);
+body.adobe main .section.accent {
+  background-color: var(--accent-light);
 }
 
-/* Adobe hero-promo — dark charcoal instead of pure black */
-body.adobe .hero-promo {
-  background-color: #1b1b1b;
-}
-
-/* Adobe cards — softer rounded corners, subtle border */
-body.adobe .cards-course ul li,
-body.adobe .cards-explore ul li {
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-}
-
-body.adobe .cards-course ul li:hover,
-body.adobe .cards-explore ul li:hover {
-  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
-}
-
-/* Adobe tabs-industry — pill buttons match Adobe CTA style */
-body.adobe .tabs-industry .tabs-industry-list button {
-  border-radius: 16px;
-  font-weight: 700;
-  border: 2px solid var(--border-color);
-}
-
-body.adobe .tabs-industry .tabs-industry-list button[aria-selected='true'] {
-  background-color: var(--link-color);
-  border-color: var(--link-color);
-  color: var(--background-color);
-}
-
-/* Adobe footer — light gray background */
+/* ======================================
+   FOOTER — Adobe dark footer
+   ====================================== */
 body.adobe footer {
-  background-color: #fafafa;
+  background-color: #1b1b1b;
+  color: #b3b3b3;
+  border-top: none;
   font-size: var(--body-font-size-xs);
 }
 
-/* Adobe header — light gray nav bar */
-body.adobe header .header {
-  background-color: #f8f8f8;
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe footer .columns h3 {
+  color: #fff;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe footer .columns a {
+  color: #b3b3b3;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe footer .columns a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+body.adobe footer .footer > div:last-child {
+  border-top: 1px solid #3e3e3e;
+  color: #6e6e6e;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+body.adobe footer .footer > div:last-child p a {
+  color: #6e6e6e;
+}
+
+body.adobe footer .footer > div:last-child p a:hover {
+  color: #b3b3b3;
 }
